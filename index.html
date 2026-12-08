@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All 6 Python Codes &amp; Outputs</title>
+  <title>Python Codes &amp; Pie Chart Output</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -101,18 +101,87 @@
       border-radius: 8px;
       padding: 14px;
     }
+    .pattern-out {
+      display: inline-block;
+      text-align: left;
+      font-family: monospace;
+      font-size: 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>All 6 Python Codes &amp; Outputs</h1>
-    <p>OpenCV image processing and Matplotlib/SciPy plotting scripts with their visual outputs.</p>
+    <h1>Python Codes &amp; Visual Outputs</h1>
+    <p>Includes the Sales Distribution Pie Chart and all codes with visual previews.</p>
   </header>
 
-  <!-- 1. COLOR IMAGE -->
+  <!-- PIE CHART -->
   <div class="card">
-    <span class="badge">CODE 1 • OPENCV</span>
+    <span class="badge">PIE CHART • MATPLOTLIB</span>
+    <h2>Sales Distribution Pie Chart</h2>
+    <p class="desc">Plots sales share for Laptop (40%), Mobile (30%), Tablet (20%), and Desktop (10%).</p>
+    <div class="code-header">
+      <span>Python Code</span>
+      <button class="copy-btn" onclick="copyCode('c_pie', this)">Copy Code</button>
+    </div>
+    <pre id="c_pie"><code>import matplotlib.pyplot as plt
+
+# Sales data
+products = ['Laptop', 'Mobile', 'Tablet', 'Desktop']
+sales = [40, 30, 20, 10]
+
+# Create pie chart
+plt.pie(sales, labels=products, autopct='%1.1f%%', startangle=90)
+
+# Add title
+plt.title('Sales Distribution')
+
+# Display chart
+plt.show()</code></pre>
+    <div class="output-box">
+      <span class="output-label">Live Output Chart</span>
+      <div class="chart-wrap" style="max-width: 340px;">
+        <canvas id="salesPieChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMBER PATTERN -->
+  <div class="card">
+    <span class="badge">PATTERN • PYTHON LOOPS</span>
+    <h2>Number Triangle Pattern</h2>
+    <p class="desc">Prints row numbers repeated <code>a + 1</code> times for <code>n</code> rows (shown here for <code>n = 5</code>).</p>
+    <div class="code-header">
+      <span>Python Code</span>
+      <button class="copy-btn" onclick="copyCode('c_pat', this)">Copy Code</button>
+    </div>
+    <pre id="c_pat"><code>n = int(input("enter your number of rows: "))
+for a in range(n):
+    for b in range(n - a - 1):
+        print("", end="")
+    for b in range(a + 1):
+        print(a + 1, end=" ")
+    print()</code></pre>
+    <div class="output-box">
+      <span class="output-label">Sample Output (n = 5)</span>
+      <div class="pattern-out">
+        1<br>
+        2 2<br>
+        3 3 3<br>
+        4 4 4 4<br>
+        5 5 5 5 5
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR IMAGE -->
+  <div class="card">
+    <span class="badge">OPENCV • COLOR IMAGE</span>
     <h2>Load &amp; Display Color Image (RGB)</h2>
     <p class="desc">Reads <code>logo.png</code>, converts BGR to RGB so colors display properly in Matplotlib, and hides the axes.</p>
     <div class="code-header">
@@ -144,9 +213,9 @@ else:
     </div>
   </div>
 
-  <!-- 2. GRAYSCALE IMAGE -->
+  <!-- GRAYSCALE IMAGE -->
   <div class="card">
-    <span class="badge">CODE 2 • OPENCV</span>
+    <span class="badge">OPENCV • GRAYSCALE</span>
     <h2>Load Image in Grayscale</h2>
     <p class="desc">Loads <code>logo.png</code> directly in grayscale mode and displays it using <code>cmap='gray'</code>.</p>
     <div class="code-header">
@@ -177,9 +246,9 @@ else:
     </div>
   </div>
 
-  <!-- 3. GAUSSIAN BLUR -->
+  <!-- GAUSSIAN BLUR -->
   <div class="card">
-    <span class="badge">CODE 3 • OPENCV</span>
+    <span class="badge">OPENCV • GAUSSIAN BLUR</span>
     <h2>Apply Gaussian Blur</h2>
     <p class="desc">Converts the loaded image to RGB and applies a <code>(15, 15)</code> Gaussian blur with title <code>Blurred Image</code>.</p>
     <div class="code-header">
@@ -221,9 +290,9 @@ else:
     </div>
   </div>
 
-  <!-- 4. LINE PLOT WITH STAR MARKERS -->
+  <!-- LINE PLOT WITH STAR MARKERS -->
   <div class="card">
-    <span class="badge">CODE 4 • MATPLOTLIB &amp; NUMPY</span>
+    <span class="badge">MATPLOTLIB • LINE PLOT</span>
     <h2>Line Plot with Star Markers</h2>
     <p class="desc">Creates a NumPy array <code>[3, 8, 1, 10]</code> and plots the points connected by a line with star (<code>*</code>) markers.</p>
     <div class="code-header">
@@ -244,9 +313,9 @@ plt.show()</code></pre>
     </div>
   </div>
 
-  <!-- 5. BAR CHART -->
+  <!-- BAR CHART -->
   <div class="card">
-    <span class="badge">CODE 5 • MATPLOTLIB</span>
+    <span class="badge">MATPLOTLIB • BAR CHART</span>
     <h2>Student Scores Bar Chart</h2>
     <p class="desc">Plots a bar chart of scores for Math (85), Science (90), History (78), and Art (88).</p>
     <div class="code-header">
@@ -271,9 +340,9 @@ plt.show()</code></pre>
     </div>
   </div>
 
-  <!-- 6. ODE SOLUTION -->
+  <!-- ODE SOLUTION -->
   <div class="card">
-    <span class="badge">CODE 6 • NUMPY, SCIPY &amp; MATPLOTLIB</span>
+    <span class="badge">SCIPY &amp; MATPLOTLIB • ODE</span>
     <h2>Solve ODE (dy/dt = -y)</h2>
     <p class="desc">Solves the differential equation <code>dy/dt = -y</code> starting at <code>y0 = 1</code> from <code>t = 0</code> to <code>5</code> and plots the curve with a grid.</p>
     <div class="code-header">
@@ -314,7 +383,24 @@ plt.show()</code></pre>
       setTimeout(() => btn.innerText = "Copy Code", 1500);
     }
 
-    // Code 4: Star line plot
+    // Sales Pie Chart
+    new Chart(document.getElementById('salesPieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Laptop (40%)', 'Mobile (30%)', 'Tablet (20%)', 'Desktop (10%)'],
+        datasets: [{
+          data: [40, 30, 20, 10],
+          backgroundColor: ['#2563eb', '#f97316', '#16a34a', '#dc2626']
+        }]
+      },
+      options: {
+        plugins: {
+          title: { display: true, text: 'Sales Distribution' }
+        }
+      }
+    });
+
+    // Star Line Plot
     new Chart(document.getElementById('starChart'), {
       type: 'line',
       data: {
@@ -336,7 +422,7 @@ plt.show()</code></pre>
       }
     });
 
-    // Code 5: Bar chart
+    // Bar Chart
     new Chart(document.getElementById('barChart'), {
       type: 'bar',
       data: {
@@ -359,7 +445,7 @@ plt.show()</code></pre>
       }
     });
 
-    // Code 6: ODE y(t) = e^(-t)
+    // ODE y(t) = e^(-t)
     const tVals = [];
     const yVals = [];
     for (let i = 0; i <= 100; i++) {
