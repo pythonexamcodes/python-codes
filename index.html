@@ -3,41 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python Codes — OpenCV & Matplotlib</title>
+  <title>Python Codes & Visual Outputs</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 0 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      background: #f1f5f9;
+      color: #0f172a;
       line-height: 1.5;
-      background: #f7f9fc;
-      color: #1f2937;
     }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; opacity: 0.9; font-size: 15px; }
     .card {
       background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .desc { color: #475569; font-size: 14px; margin: 0 0 14px; }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px 10px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .copy-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
     }
     pre {
-      background: #111827;
-      color: #f9fafb;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0 0 18px;
       padding: 14px;
-      border-radius: 8px;
+      border-radius: 0 0 10px 10px;
       overflow-x: auto;
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+    .output-box {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .output-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .chart-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .logo-preview {
+      max-width: 260px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
     }
   </style>
 </head>
 <body>
-  <h1>Python Codes Showcase</h1>
-  <p>OpenCV image processing and Matplotlib/SciPy plotting scripts.</p>
 
+  <header>
+    <h1>Python Codes &amp; Visual Outputs</h1>
+    <p>Each section shows the Python code on top and the exact output graph/image below.</p>
+  </header>
+
+  <!-- 1. COLOR IMAGE -->
   <div class="card">
-    <h2>1. Load &amp; Display Color Image (RGB)</h2>
-    <pre><code>import cv2
+    <span class="badge">PROGRAM 1 • OPENCV</span>
+    <h2>Color Image Display (RGB)</h2>
+    <p class="desc">Loads <code>logo.png</code> from your desktop, converts OpenCV's BGR colors to normal RGB colors, and displays it without axis numbers.</p>
+
+    <div class="code-header">
+      <span>Python Code</span>
+      <button class="copy-btn" onclick="copyCode('code1', this)">Copy Code</button>
+    </div>
+    <pre id="code1"><code>import cv2
 import matplotlib.pyplot as plt
 
 image = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png')
@@ -48,52 +131,32 @@ else:
     plt.imshow(image_rgb)
     plt.axis('off')
     plt.show()</code></pre>
+
+    <div class="output-box">
+      <span class="output-label">Expected Output (Full-Color Image Window)</span>
+      <div class="logo-preview">
+        <svg viewBox="0 0 220 130" width="100%">
+          <circle cx="110" cy="42" r="22" fill="#facc15" opacity="0.25"/>
+          <path d="M85 45 Q110 15 135 45" stroke="#eab308" stroke-width="4" fill="none"/>
+          <text x="110" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#334155">CGR</text>
+          <text x="110" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="#475569">INTERNATIONAL SCHOOL</text>
+        </svg>
+        <div style="font-size:12px; color:#64748b; margin-top:6px;">Displays <b>logo.png</b> in full color with axes hidden</div>
+      </div>
+    </div>
   </div>
 
+  <!-- 2. BAR GRAPH -->
   <div class="card">
-    <h2>2. Load Image in Grayscale</h2>
-    <pre><code>import cv2
-import matplotlib.pyplot as plt
+    <span class="badge">PROGRAM 2 • MATPLOTLIB</span>
+    <h2>Bar Graph (Student Scores)</h2>
+    <p class="desc">Compares scores across four subjects using colored vertical bars with labeled X and Y axes.</p>
 
-image_gray = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png', cv2.IMREAD_GRAYSCALE)
-if image_gray is None:
-    print("Image not loaded. Check the file path!")
-else:
-    plt.imshow(image_gray, cmap='gray')
-    plt.axis('off')
-    plt.show()</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>3. Apply Gaussian Blur</h2>
-    <pre><code>import cv2
-import matplotlib.pyplot as plt
-
-image = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png')
-if image is None:
-    print("Image not loaded. Check the file path!")
-else:
-    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    blurred_image = cv2.GaussianBlur(image_rgb, (15, 15), 0)
-    plt.imshow(blurred_image)
-    plt.axis('off')
-    plt.title("Blurred Image")
-    plt.show()</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>4. Line Plot with Star Markers</h2>
-    <pre><code>import matplotlib.pyplot as plt
-import numpy as np
-
-ypoints = np.array([3, 8, 1, 10])
-plt.plot(ypoints, marker='*')
-plt.show()</code></pre>
-  </div>
-
-  <div class="card">
-    <h2>5. Student Scores Bar Chart</h2>
-    <pre><code>import matplotlib.pyplot as plt
+    <div class="code-header">
+      <span>Python Code</span>
+      <button class="copy-btn" onclick="copyCode('code2', this)">Copy Code</button>
+    </div>
+    <pre id="code2"><code>import matplotlib.pyplot as plt
 
 categories = ['Math', 'Science', 'History', 'Art']
 scores = [85, 90, 78, 88]
@@ -103,28 +166,90 @@ plt.xlabel('Subjects')
 plt.ylabel('Scores')
 plt.title('Student Scores in Different Subjects')
 plt.show()</code></pre>
+
+    <div class="output-box">
+      <span class="output-label">Live Output Graph</span>
+      <div class="chart-wrap">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
   </div>
 
+  <!-- 3. PIE CHART -->
   <div class="card">
-    <h2>6. Solve ODE (dy/dt = -y)</h2>
-    <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-from scipy.integrate import odeint
+    <span class="badge">PROGRAM 3 • MATPLOTLIB</span>
+    <h2>Pie Chart (Subject Score Share)</h2>
+    <p class="desc">Displays the same student scores as proportional slices of a circle with percentage labels.</p>
 
-def model(y, t):
-    dydt = -y
-    return dydt
+    <div class="code-header">
+      <span>Python Code</span>
+      <button class="copy-btn" onclick="copyCode('code3', this)">Copy Code</button>
+    </div>
+    <pre id="code3"><code>import matplotlib.pyplot as plt
 
-y0 = 1
-t = np.linspace(0, 5, 100)
-solution = odeint(model, y0, t)
+categories = ['Math', 'Science', 'History', 'Art']
+scores = [85, 90, 78, 88]
+colors = ['blue', 'green', 'red', 'purple']
 
-plt.plot(t, solution)
-plt.xlabel('Time')
-plt.ylabel('y(t)')
-plt.title('Solution of dy/dt = -y')
-plt.grid(True)
+plt.pie(scores, labels=categories, colors=colors, autopct='%1.1f%%', startangle=90)
+plt.title('Student Scores Distribution')
+plt.axis('equal')
 plt.show()</code></pre>
+
+    <div class="output-box">
+      <span class="output-label">Live Output Chart</span>
+      <div class="chart-wrap" style="max-width: 340px;">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
   </div>
+
+  <script>
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = "Copy Code", 1500);
+    }
+
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Math', 'Science', 'History', 'Art'],
+        datasets: [{
+          label: 'Scores',
+          data: [85, 90, 78, 88],
+          backgroundColor: ['blue', 'green', 'red', 'purple']
+        }]
+      },
+      options: {
+        plugins: {
+          title: { display: true, text: 'Student Scores in Different Subjects' },
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100, title: { display: true, text: 'Scores' } },
+          x: { title: { display: true, text: 'Subjects' } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Math (85)', 'Science (90)', 'History (78)', 'Art (88)'],
+        datasets: [{
+          data: [85, 90, 78, 88],
+          backgroundColor: ['blue', 'green', 'red', 'purple']
+        }]
+      },
+      options: {
+        plugins: {
+          title: { display: true, text: 'Student Scores Distribution' }
+        }
+      }
+    });
+  </script>
+
 </body>
 </html>
