@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Codes — OpenCV & Matplotlib</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+      background: #f7f9fc;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    pre {
+      background: #111827;
+      color: #f9fafb;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Python Codes Showcase</h1>
+  <p>OpenCV image processing and Matplotlib/SciPy plotting scripts.</p>
+
+  <div class="card">
+    <h2>1. Load &amp; Display Color Image (RGB)</h2>
+    <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+image = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png')
+if image is None:
+    print("Image not loaded. Check the file path!")
+else:
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    plt.imshow(image_rgb)
+    plt.axis('off')
+    plt.show()</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Load Image in Grayscale</h2>
+    <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+image_gray = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png', cv2.IMREAD_GRAYSCALE)
+if image_gray is None:
+    print("Image not loaded. Check the file path!")
+else:
+    plt.imshow(image_gray, cmap='gray')
+    plt.axis('off')
+    plt.show()</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Apply Gaussian Blur</h2>
+    <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+image = cv2.imread(r'C:\Users\LAB2-C12\Desktop\logo.png')
+if image is None:
+    print("Image not loaded. Check the file path!")
+else:
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    blurred_image = cv2.GaussianBlur(image_rgb, (15, 15), 0)
+    plt.imshow(blurred_image)
+    plt.axis('off')
+    plt.title("Blurred Image")
+    plt.show()</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>4. Line Plot with Star Markers</h2>
+    <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+ypoints = np.array([3, 8, 1, 10])
+plt.plot(ypoints, marker='*')
+plt.show()</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>5. Student Scores Bar Chart</h2>
+    <pre><code>import matplotlib.pyplot as plt
+
+categories = ['Math', 'Science', 'History', 'Art']
+scores = [85, 90, 78, 88]
+
+plt.bar(categories, scores, color=['blue', 'green', 'red', 'purple'])
+plt.xlabel('Subjects')
+plt.ylabel('Scores')
+plt.title('Student Scores in Different Subjects')
+plt.show()</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>6. Solve ODE (dy/dt = -y)</h2>
+    <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+def model(y, t):
+    dydt = -y
+    return dydt
+
+y0 = 1
+t = np.linspace(0, 5, 100)
+solution = odeint(model, y0, t)
+
+plt.plot(t, solution)
+plt.xlabel('Time')
+plt.ylabel('y(t)')
+plt.title('Solution of dy/dt = -y')
+plt.grid(True)
+plt.show()</code></pre>
+  </div>
+</body>
+</html>
